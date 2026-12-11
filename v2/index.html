@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Guia da Avaliação Técnica Qualitativa - Profª Joyce Neres</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;1,700&family=Inter:wght@400;500&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal: #1a7f8e;
+            --teal-dark: #0d5c6b;
+            --teal-light: #e8f4f6;
+            --bg: #f8f8f6;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --font-head: 'Poppins', sans-serif;
+            --font-serif: 'Fraunces', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg);
+            color: var(--text-dark);
+            font-family: var(--font-body);
+            display: flex;
+            justify-content: center;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        #app { width: 100%; max-width: 480px; overflow-x: hidden; }
+
+
+
+        /* ANIMAÇÃO DE ENTRADA */
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+        .fade-in-delay-1 { animation-delay: 0.2s; }
+        .fade-in-delay-2 { animation-delay: 0.5s; }
+        .fade-in-delay-3 { animation-delay: 0.8s; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* BARRA DE PROGRESSO */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(to right, #1a7f8e, #0d5c6b);
+            width: 0%;
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+        /* REVEAL */
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .p-reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .p-reveal.visible { opacity: 1; transform: translateY(0); }
+
+        p { text-align: justify; line-height: 1.75; margin-bottom: 1rem; color: #0d5c6b; }
+
+        /* CAPA */
+        .capa {
+            background: #ffffff;
+            text-align: center;
+            padding: 2.5rem 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .capa h1 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0d5c6b;
+            text-transform: none;
+            letter-spacing: 0;
+            margin-bottom: 1.5rem;
+            line-height: 1.55;
+        }
+        .capa-foto-wrap {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .capa-foto-wrap img {
+            width: 100%;
+            max-width: 380px;
+            display: block;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        .capa-degradê {
+            position: absolute;
+            top: -10%; left: -10%; right: -10%; bottom: -10%;
+            background: radial-gradient(ellipse at 50% 50%, rgba(26,127,142,0.38) 0%, rgba(26,127,142,0.18) 35%, rgba(13,92,107,0.06) 65%, transparent 78%);
+            z-index: 1;
+            pointer-events: none;
+            filter: blur(18px);
+        }
+        .capa-box {
+            position: relative;
+            z-index: 3;
+            margin-top: 0.8rem;
+            padding-bottom: 2rem;
+        }
+        .capa-tag {
+            display: inline-block;
+            border: 1.5px solid #0d5c6b;
+            border-radius: 50px;
+            padding: 10px 24px;
+            margin-bottom: 1.2rem;
+        }
+        .capa-tag span.solido {
+            font-size: 0.78rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #0d5c6b;
+            font-weight: 700;
+            font-family: var(--font-head);
+        }
+        .capa-tag span.outline {
+            font-size: 0.78rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-family: var(--font-head);
+            -webkit-text-stroke: 1.5px #0d5c6b;
+            color: transparent;
+        }
+        .capa-objetivo-texto {
+            font-size: 0.88rem;
+            color: #0d5c6b;
+            line-height: 1.75;
+            text-align: justify;
+            padding: 0 0.5rem;
+        }
+        .capa-hero {
+            background: #0f2a30;
+            margin: -2.5rem -1.5rem 1.5rem;
+            padding: 3rem 1.5rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .capa-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 32px;
+            background: #ffffff;
+            clip-path: ellipse(55% 100% at 50% 100%);
+        }
+        .capa-hero-label {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(26,127,142,0.35);
+            border-radius: 20px;
+            padding: 4px 14px;
+            margin-bottom: 16px;
+            font-family: var(--font-head);
+        }
+        .capa-hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.6rem, 6vw, 2rem);
+            color: #f0ede6;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 10px;
+            text-align: center;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+        .capa-hero p {
+            font-family: var(--font-head);
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.6;
+            max-width: 420px;
+            margin: 0 auto;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        /* BOAS-VINDAS */
+        .boas-vindas {
+            background: var(--bg);
+            padding: 2rem 1.5rem;
+        }
+        .boas-vindas-inner {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 1.2rem;
+        }
+        .boas-vindas-inner img {
+            width: 130px;
+            min-width: 130px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            display: block;
+        }
+        .boas-vindas-texto {
+            flex: 1;
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.75;
+            text-align: justify;
+        }
+
+        /* O QUE VOCÊ VAI RECEBER */
+        .esperar {
+            background-color: #0f2a30;
+            border-radius: 20px;
+            margin: 0 1rem;
+            color: var(--white);
+            padding: 2.5rem 1.5rem;
+        }
+        .esperar h2 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-head);
+        }
+        .esperar-inner {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 1.2rem;
+        }
+        .esperar-inner img {
+            width: 130px;
+            min-width: 130px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            display: block;
+        }
+        .esperar ul { list-style: none; flex: 1; }
+        .esperar li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+            font-size: 0.92rem;
+            color: var(--white);
+        }
+        .esperar li span { margin-right: 0.6rem; font-size: 1rem; }
+
+        /* BASE TEÓRICA */
+        .base-teorica {
+            background: var(--bg);
+            padding: 2.5rem 1.5rem;
+        }
+        .base-teorica h2 {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            color: var(--teal-dark);
+            margin-bottom: 0.4rem;
+        }
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--teal);
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* SEÇÕES COM FOTO + TEXTO */
+        .foto-texto-section {
+            background: var(--bg);
+            padding: 2.5rem 1.5rem;
+        }
+        .foto-texto-section h2 {
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            color: var(--teal-dark);
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .foto-texto-section img {
+            width: 100%;
+            border-radius: 12px;
+            display: block;
+            margin-bottom: 1.2rem;
+        }
+
+        /* APLICAÇÃO NA PLANILHA */
+        .aplicacao-planilha {
+            background: var(--teal-light);
+            padding: 3rem 1.5rem;
+        }
+        .aplicacao-planilha h2 {
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            color: var(--teal-dark);
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ACCORDION */
+        .accordion-titulo {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--teal-dark);
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+        }
+        .accordion-item {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            overflow: hidden;
+        }
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--teal-dark);
+            background: var(--white);
+            transition: background 0.2s;
+        }
+        .accordion-item.active .accordion-header {
+            background: var(--teal-dark);
+            color: var(--white);
+        }
+        .accordion-icon { font-size: 1.2rem; transition: transform 0.3s; }
+        .accordion-item.active .accordion-icon { transform: rotate(45deg); }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: var(--white);
+            padding: 0 1rem;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 200px;
+            padding: 1rem;
+        }
+        .accordion-content p { font-size: 0.9rem; margin: 0; }
+
+        /* FICHA */
+        .ficha {
+            background: var(--white);
+            padding: 2.5rem 1.5rem;
+        }
+        .ficha h2 {
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            color: var(--teal-dark);
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        /* CLASSIFICAÇÕES */
+        .classificacoes {
+            background: var(--bg);
+            padding: 2.5rem 1.5rem;
+        }
+        .classificacoes h2 {
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            color: var(--teal-dark);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+        .class-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .class-card h3 {
+            color: var(--teal-dark);
+            margin-bottom: 1rem;
+            font-family: var(--font-head);
+        }
+
+        /* OBSERVAÇÕES */
+        .observacoes {
+            background: var(--white);
+            padding: 2.5rem 1.5rem;
+        }
+        .observacoes h2 {
+            color: var(--teal-dark);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-head);
+            text-transform: uppercase;
+        }
+
+        /* SEÇÃO PROFISSIONAL — estilo Diego */
+        .profissional-dxd {
+            background: #0a0a0a;
+            padding: 0 1.5rem 3rem;
+        }
+        .prof-card {
+            background: #0f2a30;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        .prof-card img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: top center;
+            max-height: 420px;
+        }
+        .prof-card-texto {
+            padding: 1.5rem;
+        }
+        .prof-tag {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--teal);
+            font-weight: 600;
+            font-family: var(--font-head);
+            margin-bottom: 0.4rem;
+        }
+        .prof-nome {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 700;
+            font-style: italic;
+            color: #f0ede6;
+            margin-bottom: 1.2rem;
+            line-height: 1.1;
+        }
+        .prof-desc p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.75;
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0a0a0a;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        footer p {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 0.35rem;
+            font-style: italic;
+            text-align: center;
+            line-height: 1.6;
+        }
+        footer .footer-line2 {
+            font-style: normal;
+            font-size: 0.62rem;
+        }
+        footer .footer-accent {
+            color: #1a7f8e;
+        }
+        footer a.footer-accent {
+            color: #1a7f8e;
+            text-decoration: none;
+        }
+        footer a.footer-accent:hover {
+            text-decoration: underline;
+        }
+
+
+        /* WHATSAPP FLUTUANTE */
+        #btn-whatsapp-float {
+            position: fixed;
+            bottom: 5rem;
+            right: 1.2rem;
+            background: #25d366;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 998;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(37,211,102,0.4);
+            text-decoration: none;
+        }
+        /* BACK TO TOP */
+        #btnTop {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--teal);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: none;
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        #btnTop.show { display: flex; align-items: center; justify-content: center; }
+
+        /* REFERÊNCIAS */
+        .refs-section {
+            background: var(--white);
+            padding: 2rem 1.5rem;
+            border-top: 1px solid #e0e0e0;
+        }
+        #btn-refs {
+            display: flex;
+            width: 100%;
+            background: transparent;
+            border: 2px solid var(--teal);
+            color: var(--teal);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 0.85rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            justify-content: space-between;
+            align-items: center;
+            font-family: inherit;
+        }
+
+        /* WAVE */
+        .wave-top svg { display: block; width: 100%; }
+
+        /* FAIXAS ETARIAS (novo): usa a mesma paleta e fontes da pagina */
+        .faixa-tabs { display: flex; gap: 0.5rem; margin: 1.2rem 0 1rem; }
+        .faixa-btn {
+            flex: 1;
+            background: transparent;
+            border: 2px solid var(--teal);
+            color: var(--teal);
+            border-radius: 8px;
+            padding: 0.7rem 0.3rem;
+            cursor: pointer;
+            font-family: var(--font-head);
+            font-weight: 600;
+            font-size: 0.85rem;
+            line-height: 1.3;
+            transition: background 0.2s;
+        }
+        .faixa-btn small {
+            display: block;
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 0.68rem;
+        }
+        .faixa-btn.active { background: var(--teal-dark); border-color: var(--teal-dark); color: var(--white); }
+        .faixa-dica { font-size: 0.85rem; font-style: italic; text-align: center; margin-bottom: 1rem; }
+        .faixa-painel { background: var(--teal-light); border-radius: 12px; padding: 1.3rem 1.2rem; }
+        .faixa-painel p { font-size: 0.92rem; }
+        .faixa-painel ul { list-style: none; padding: 0; margin: 0 0 0.5rem; }
+        .faixa-painel li { display: flex; gap: 0.6rem; margin-bottom: 0.7rem; font-size: 0.92rem; color: #0d5c6b; line-height: 1.6; }
+        .faixa-painel li .seta { color: #1a7f8e; flex-shrink: 0; }
+        .faixa-painel .legenda { font-size: 0.85rem; line-height: 1.9; color: #0d5c6b; margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div id="app">
+
+    <!-- CAPA -->
+    <section class="capa">
+        <div class="capa-hero fade-in fade-in-delay-1">
+            <div class="capa-hero-label">Avaliação Técnica Qualitativa</div>
+            <h1>Boas-vindas !!</h1>
+            <p>Esse é o guia que explica, passo a passo, a avaliação técnica qualitativa que você vai receber.</p>
+        </div>
+        <div class="capa-foto-wrap fade-in fade-in-delay-2">
+            <div class="capa-degradê"></div>
+            <img src="https://i.imgur.com/mVIInGY.png" alt="Profª Joyce Neres">
+        </div>
+        <div class="capa-box fade-in fade-in-delay-3">
+            <div class="capa-tag">
+                <span class="solido">OBJETIVO DESSA PÁGINA</span>
+            </div>
+            <p class="capa-objetivo-texto">
+                Explicar, de forma simples, como a avaliação do seu filho ou da sua filha é feita, quais blocos de habilidades você vai receber e como ler cada parte da ficha. O seu incentivo faz diferença no processo da criança.<br><br>
+                Vamos juntos!!
+            </p>
+        </div>
+    </section>
+
+    <!-- O QUE VOCÊ VAI RECEBER -->
+    <section class="esperar reveal">
+        <h2>O QUE VOCÊ VAI RECEBER</h2>
+        <div class="esperar-inner" style="display:block;">
+            <ul>
+                <li class="p-reveal"><span>✅</span> Ficha individual dividida em blocos de habilidades, com a legenda ao lado</li>
+                <li class="p-reveal"><span>✅</span> Duas classificações: desenvolvimento motor e estágio de aprendizagem</li>
+                <li class="p-reveal"><span>✅</span> Observações individuais, com pontos de destaque e a meta para a próxima avaliação</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- BASE TEÓRICA -->
+    <section class="base-teorica reveal">
+        <h2>A Base do Acompanhamento</h2>
+        <div class="subtitle">Por que uso a Psicomotricidade?</div>
+        <p class="p-reveal">A Psicomotricidade estuda a relação entre os processos <strong style="color:#0d5c6b;">cognitivos, emocionais e motores</strong>. Em vez de exigir o movimento perfeito, <strong style="color:#0d5c6b;">meu foco está no desafio que cada tarefa representa para a criança.</strong></p>
+
+        <p class="accordion-titulo reveal">Os 6 elementos da psicomotricidade que observo:</p>
+        <div class="accordion">
+            <div class="accordion-item p-reveal">
+                <div class="accordion-header"><span>🔹 Esquema Corporal</span><span class="accordion-icon">+</span></div>
+                <div class="accordion-content"><p>A capacidade da criança ter consciência e controle do próprio corpo, equilíbrio e posicionamento no espaço.</p></div>
+            </div>
+            <div class="accordion-item p-reveal">
+                <div class="accordion-header"><span>🔹 Lateralidade</span><span class="accordion-icon">+</span></div>
+                <div class="accordion-content"><p>Noção de direita, esquerda, cima, baixo, fundamental para coordenar braços e pernas de forma independente na água.</p></div>
+            </div>
+            <div class="accordion-item p-reveal">
+                <div class="accordion-header"><span>🔹 Coordenação Motora Global</span><span class="accordion-icon">+</span></div>
+                <div class="accordion-content"><p>Capacidade de controlar os grandes grupos musculares. Na natação, permite que a criança se desloque com controle.</p></div>
+            </div>
+            <div class="accordion-item p-reveal">
+                <div class="accordion-header"><span>🔹 Coordenação Motora Fina</span><span class="accordion-icon">+</span></div>
+                <div class="accordion-content"><p>Movimentos delicados e precisos, com o rosto, nariz, boca. Essencial para a respiração aquática.</p></div>
+            </div>
+            <div class="accordion-item p-reveal">
+                <div class="accordion-header"><span>🔹 Orientação Espaço-Temporal</span><span class="accordion-icon">+</span></div>
+                <div class="accordion-content"><p>Percepção de espaço e ritmo. Na natação, a criança precisa nadar no tempo certo, controlar o ritmo das braçadas e pernadas.</p></div>
+            </div>
+            <div class="accordion-item p-reveal">
+                <div class="accordion-header"><span>🔹 Tonicidade Muscular</span><span class="accordion-icon">+</span></div>
+                <div class="accordion-content"><p>Controle do tônus muscular para se deslocar na água e manter o equilíbrio no meio líquido.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO APLICO NA PRÁTICA -->
+    <section class="reveal" style="background:#f8f8f6;padding:2.5rem 1.5rem;">
+        <!-- Card escuro arredondado com título -->
+        <div style="background:#0f2a30;border-radius:20px;padding:1.8rem 1.5rem;margin-bottom:1.5rem;">
+            <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:1.5px;color:#1a7f8e;font-weight:600;margin-bottom:0.5rem;font-family:var(--font-head);">NA PRÁTICA</p>
+            <h2 style="font-family:var(--font-serif);font-size:1.8rem;font-weight:700;color:#f0ede6;line-height:1.2;margin-bottom:0;">Como aplico na prática?</h2>
+        </div>
+        <!-- Texto com linha azul lateral -->
+        <div style="border-left:3px solid #1a7f8e;padding-left:1.2rem;margin-top:1rem;">
+            <p class="p-reveal" style="font-style:italic;font-size:0.95rem;line-height:1.8;color:#0d5c6b;margin:0;"><strong style="color:#1a7f8e;">1. Observo</strong> a qualidade com que a criança realiza cada habilidade, de acordo com a sua faixa etária e o seu nível de desempenho, independente da idade.</p>
+        </div>
+        <div style="border-left:3px solid #1a7f8e;padding-left:1.2rem;margin-top:1rem;">
+            <p class="p-reveal" style="font-style:italic;font-size:0.95rem;line-height:1.8;color:#0d5c6b;margin:0;"><strong style="color:#1a7f8e;">2. Registro</strong> por blocos de habilidades, com siglas que mostram como a criança executou a tarefa naquele momento.</p>
+        </div>
+        <div style="border-left:3px solid #1a7f8e;padding-left:1.2rem;margin-top:1rem;">
+            <p class="p-reveal" style="font-style:italic;font-size:0.95rem;line-height:1.8;color:#0d5c6b;margin:0;"><strong style="color:#1a7f8e;">3. Adapto</strong> tudo ao contexto das aulas, considerando o ambiente e o que é possível realizar nele.</p>
+        </div>
+    </section>
+
+    <!-- APLICAÇÃO NA PLANILHA -->
+    <section class="aplicacao-planilha reveal">
+        <div style="display:flex;flex-direction:row;align-items:flex-start;gap:1rem;">
+            <img src="https://i.imgur.com/3Wsg4FR.png" alt="Joyce Neres" style="width:42%;min-width:42%;display:block;border-radius:10px;object-fit:contain;flex-shrink:0;">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:1rem;padding-top:1.5rem;">
+                <p class="p-reveal" style="margin:0;font-size:13px;line-height:1.75;text-align:justify;">Essa abordagem me permite adequar ao ritmo de cada um, garantindo que todos se sintam incluídos.</p>
+                <p class="p-reveal" style="margin:0;font-size:13px;line-height:1.75;text-align:justify;">À medida que as crianças ganham confiança e evoluem, eu acompanho cada pequena conquista de perto, <strong style="color:#0d5c6b;">sempre em parceria com você!</strong></p>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- FICHA -->
+    <section class="ficha reveal" id="ficha-faixas">
+        <h2>Como é a ficha que você vai receber?</h2>
+        <p class="p-reveal">A ficha é dividida em <strong>blocos de habilidades</strong>, e os blocos mudam conforme a idade e a autonomia da criança na água. Toque na faixa do seu filho ou da sua filha para ver o que você vai receber:</p>
+        <div class="faixa-tabs" role="tablist">
+            <button type="button" class="faixa-btn" role="tab" aria-selected="false" data-faixa="bebe">Bebês<small>menos de 3 anos</small></button>
+            <button type="button" class="faixa-btn" role="tab" aria-selected="false" data-faixa="ate4">Infantil<small>3 a 4 anos</small></button>
+            <button type="button" class="faixa-btn" role="tab" aria-selected="false" data-faixa="4mais">Crianças<small>4 anos ou mais</small></button>
+        </div>
+        <p class="faixa-dica" id="faixa-dica">Escolha a faixa acima para ver os blocos da ficha.</p>
+
+        <div class="faixa-painel" data-faixa="bebe" role="tabpanel" hidden>
+            <p class="accordion-titulo" style="margin:0 0 0.5rem;">Como observo</p>
+            <p>Observo o conforto, o vínculo e as respostas do bebê ao ambiente, respeitando o tempo de cada um.</p>
+            <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Blocos que você recebe</p>
+            <ul>
+                <li><span class="seta">→</span><span><strong>Adaptação e vínculo:</strong> conforto na água e interação.</span></li>
+                <li><span class="seta">→</span><span><strong>Controle respiratório e submersão.</strong></span></li>
+                <li><span class="seta">→</span><span><strong>Posturas e flutuação:</strong> ventral e dorsal.</span></li>
+                <li><span class="seta">→</span><span><strong>Movimentos de braços e pernas:</strong> simultâneos e alternados.</span></li>
+                <li><span class="seta">→</span><span><strong>Segurança aquática:</strong> entrada e saída com apoio.</span></li>
+            </ul>
+            <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Como leio os resultados</p>
+            <p>Cada item aparece como <strong>Presente</strong> ou <strong>Ainda não presente</strong>. É um retrato do momento do bebê, e as conquistas são registradas conforme aparecem.</p>
+            <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Classificações</p>
+            <p>Apenas o desenvolvimento motor, apresentado como marcos e conquistas.</p>
+        </div>
+
+        <div class="faixa-painel" data-faixa="ate4" role="tabpanel" hidden>
+            <p class="accordion-titulo" style="margin:0 0 0.5rem;">Como observo</p>
+            <p>Observo tarefas lúdicas e o quanto a criança já realiza com autonomia, com ou sem apoio.</p>
+            <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Blocos que você recebe</p>
+            <ul>
+                <li><span class="seta">→</span><span><strong>Habilidades motoras aquáticas fundamentais:</strong> respiração frontal, apneia, propulsão de pernas e de braços, deslocamento e flutuações (ventral, dorsal e vertical).</span></li>
+                <li><span class="seta">→</span><span><strong>Habilidades introdutórias:</strong> submersão, deslocamento subaquático e entradas e saídas da piscina com segurança.</span></li>
+                <li><span class="seta">→</span><span><strong>Autonomia na água:</strong> deslocar-se sem apoio.</span></li>
+            </ul>
+            <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Como leio os resultados</p>
+            <p>Cada habilidade recebe um de <strong>4 níveis</strong>, de &ldquo;executa de forma incorreta&rdquo; até &ldquo;executa corretamente&rdquo;, junto com a sigla de apoio quando houver:</p>
+            <div class="legenda">
+                <div><strong>CAP</strong> Com apoio da professora</div>
+                <div><strong>SAP</strong> Sem apoio</div>
+                <div><strong>CAR</strong> Com apoio do responsável</div>
+                <div><strong>CAM</strong> Com apoio de material</div>
+            </div>
+            <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Classificações</p>
+            <p>Desenvolvimento motor e estágio de aprendizagem (cognitivo e associativo).</p>
+        </div>
+
+        <div class="faixa-painel" data-faixa="4mais" role="tabpanel" hidden>
+            <p class="accordion-titulo" style="margin:0 0 0.5rem;">Como observo</p>
+            <p>Observo a qualidade de execução de cada habilidade pelo padrão de movimento dos 4 nados, considerando o desafio que a tarefa representa para a criança.</p>
+            <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Blocos que você recebe</p>
+            <ul>
+                <li><span class="seta">→</span><span><strong>Elementos essenciais da psicomotricidade.</strong></span></li>
+                <li><span class="seta">→</span><span><strong>Habilidades motoras estabilizadoras.</strong></span></li>
+                <li><span class="seta">→</span><span><strong>Habilidades motoras locomotoras</strong> na natação.</span></li>
+                <li><span class="seta">→</span><span><strong>Habilidades manipulativas</strong> (propulsores e estabilizadores).</span></li>
+                <li><span class="seta">→</span><span><strong>Habilidades de condicionamento.</strong></span></li>
+                <li><span class="seta">→</span><span><strong>Prova prática:</strong> o resultado da prova do nível, ou o aviso de que ela não foi incluída naquela avaliação.</span></li>
+            </ul>
+            <p><strong style="color:#1a7f8e;">Nível avançado:</strong> a ficha avança para o refinamento técnico dos quatro nados (crawl, costas, peito e borboleta), medley, saídas, viradas, filipina e condicionamento, com análise biopsicossocial e a evolução ao longo do ano.</p>
+            <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Como leio os resultados</p>
+        <p style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:#0d5c6b;font-weight:700;margin:1rem 0 0.5rem;">Exemplo real da ficha</p>
+        <div style="border:1px solid #1a7f8e;border-radius:8px;padding:1rem;background:#fff;font-family:monospace;font-size:11px;line-height:2;">
+            <div style="font-weight:700;color:#0d5c6b;margin-bottom:0.5rem;font-size:10px;text-transform:uppercase;letter-spacing:1px;">HABILIDADES MOTORAS LOCOMOTORAS</div>
+            <div>Saltos <span style="float:right;color:#2e7d32;font-weight:700;">RSNE</span></div>
+            <div>Apneia <span style="float:right;color:#1a7f8e;font-weight:700;">RPE</span></div>
+            <div>Flutuação ventral <span style="float:right;color:#c62828;font-weight:700;">REE</span></div>
+            <div>Deslocamento <span style="float:right;color:#e65c00;font-weight:700;">RME</span></div>
+            <div>Sustentação <span style="float:right;color:#c62828;font-weight:700;">REE</span></div>
+            <div>Mergulhos <span style="float:right;color:#2e7d32;font-weight:700;">RSNE</span></div>
+        </div>
+        <p style="margin-top:0.8rem;">A sigla é um retrato do momento: mostra como a criança executou a tarefa naquele dia, e não um rótulo sobre ela.</p>
+            <p style="margin-top:1rem;">O significado das siglas:</p>
+            <div class="legenda">
+                <div><strong style="color:#2e7d32;">RSNE</strong> Realiza sem esforço</div>
+                <div><strong style="color:#1a7f8e;">RPE</strong> Realiza com pouco esforço</div>
+                <div><strong style="color:#e65c00;">RME</strong> Realiza com muito esforço</div>
+                <div><strong style="color:#c62828;">REE</strong> Realiza com esforço extremo</div>
+                <div><strong style="color:#6b7b80;">NR</strong> Não realiza (por enquanto)</div>
+            </div>
+            <p>Quando houver na ficha, aparecem também as siglas de apoio:</p>
+            <div class="legenda">
+                <div><strong>CAP</strong> Com apoio da professora</div>
+                <div><strong>SAP</strong> Sem apoio</div>
+                <div><strong>CAR</strong> Com apoio do responsável</div>
+                <div><strong>CAM</strong> Com apoio de material</div>
+            </div>
+            <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Classificações</p>
+            <p>Desenvolvimento motor e estágio de aprendizagem (cognitivo e associativo no nível intermediário, associativo e autônomo no avançado).</p>
+        </div>
+        <p style="margin-top:1.2rem;">A faixa é um ponto de partida: o que define a ficha é a autonomia da criança na água. Em caso de dúvida sobre qual é a do seu filho, é só me chamar.</p>
+        <p><strong style="color:#c62828;">Importante:</strong> perder o medo da água não significa estar seguro. Fora das aulas, a supervisão de um adulto precisa ser constante.</p>
+    </section>
+
+    <!-- CLASSIFICAÇÕES -->
+    <section class="classificacoes reveal">
+        <div style="background:#0f2a30;border-radius:20px;padding:1.8rem 1.5rem;margin-bottom:1.5rem;">
+            <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:1.5px;color:#1a7f8e;font-weight:600;margin-bottom:0.5rem;font-family:var(--font-head);">AS CLASSIFICAÇÕES</p>
+            <h2 style="font-family:var(--font-serif);font-size:1.6rem;font-weight:700;color:#f0ede6;line-height:1.2;margin:0;">Entenda as duas classificações</h2>
+        </div>
+        <div class="class-card reveal">
+            <h3>Desenvolvimento Motor <br><small style="font-size:0.8rem;font-weight:normal;">(Gallahue, Ozmun &amp; Goodway, 2013)</small></h3>
+            <p class="p-reveal" style="margin-bottom:1.5rem;">Avalio em qual fase do desenvolvimento motor a criança se encontra, algo que ocorre naturalmente ao longo da vida. São 4 fases: reflexa, rudimentar, fundamental e especializada.</p>
+            <p class="p-reveal"><strong style="color:#1a7f8e;">IMPORTANTE:</strong> a classificação é um guia de análise, não um limite. Ela existe para ajudar a entender, com mais precisão, em qual fase do desenvolvimento a criança está.</p>
+        </div>
+        <div class="class-card reveal">
+            <h3>Aprendizagem Motora <br><small style="font-size:0.8rem;font-weight:normal;">(Morgana, 2020)</small></h3>
+            <p class="p-reveal">Avalio o que a criança está aprendendo através da prática. São 3 estágios:</p>
+            <div style="border-left:3px solid #1a7f8e;padding-left:1.2rem;margin-top:0.8rem;">
+                <p class="p-reveal" style="margin:0;font-size:0.95rem;line-height:1.8;font-style:italic;color:#0d5c6b;"><strong style="color:#1a7f8e;">Cognitivo</strong>: realiza com confusão e esforço.</p>
+            </div>
+            <div style="border-left:3px solid #1a7f8e;padding-left:1.2rem;margin-top:0.8rem;">
+                <p class="p-reveal" style="margin:0;font-size:0.95rem;line-height:1.8;font-style:italic;color:#0d5c6b;"><strong style="color:#1a7f8e;">Associativo</strong>: começa a entender e corrigir.</p>
+            </div>
+            <div style="border-left:3px solid #1a7f8e;padding-left:1.2rem;margin-top:0.8rem;">
+                <p class="p-reveal" style="margin:0;font-size:0.95rem;line-height:1.8;font-style:italic;color:#0d5c6b;"><strong style="color:#1a7f8e;">Autônomo</strong>: executa com fluidez e sem pensar.</p>
+            </div>
+            <p class="p-reveal" style="margin-top:1rem;font-size:0.9rem;">Nos bebês, uso apenas a classificação de desenvolvimento motor.</p>
+        </div>
+    </section>
+
+    <!-- OBSERVAÇÕES -->
+    <section class="observacoes reveal">
+        <h2>Observações Individuais e Fechamento</h2>
+        <p class="p-reveal">Depois dos blocos e das classificações, a ficha traz as observações individuais da criança, em quatro itens:</p>
+        <p class="p-reveal"><strong style="color:#1a7f8e;">Desenvolturas:</strong> Movimentos e habilidades executados com facilidade e naturalidade. São os pontos fortes da criança.</p>
+        <p class="p-reveal"><strong style="color:#1a7f8e;">Dificuldades observadas:</strong> Aspectos motores que ainda estão em desenvolvimento e pedem mais atenção e prática.</p>
+        <p class="p-reveal"><strong style="color:#1a7f8e;">Considerações gerais:</strong> Análise global da evolução, do comportamento e das atividades do período.</p>
+        <p class="p-reveal"><strong style="color:#1a7f8e;">Meta reavaliativa:</strong> Objetivo de desenvolvimento prático traçado para a próxima avaliação, o próximo passo da criança.</p>
+        <p class="p-reveal">Ao final, você terá um retrato do momento da criança e um caminho claro para a próxima etapa.</p>
+    </section>
+
+    <!-- REFERÊNCIAS -->
+    <section class="refs-section reveal">
+        <button onclick="toggleRefs()" id="btn-refs">
+            <span>Referências utilizadas</span>
+            <span id="refs-icon" style="font-size:1.2rem;">+</span>
+        </button>
+        <div id="refs-content" style="display:none;margin-top:1.2rem;">
+            <p style="font-size:0.82rem;color:#1a7f8e;margin-bottom:0.9rem;text-align:justify;line-height:1.65;">GALLAHUE, D. L.; OZMUN, J. C.; GOODWAY, J. D. <strong>Compreendendo o desenvolvimento motor:</strong> bebês, crianças, adolescentes e adultos. 7 ed. Porto Alegre: AMGH, 2013.</p>
+            <p style="font-size:0.82rem;color:#1a7f8e;margin-bottom:0.9rem;text-align:justify;line-height:1.65;">OLAISEN, R. H.; FLOCKE, S.; LOVE, T. <strong>Learning to swim: role of gender, age and practice in Latino children, ages 3-14.</strong> Injury Prevention, 24(2), 129-134, 2018.</p>
+            <p style="font-size:0.82rem;color:#1a7f8e;margin-bottom:0.9rem;text-align:justify;line-height:1.65;">MORENO-MURCIA, J. A. et al. <strong>Desarrollo y validación preliminar de escalas para la evaluación de la competencia motriz acuática en escolares de 4 a 11 años.</strong> International Journal of Sports Science, 1(1), 14-27, 2005.</p>
+            <p style="font-size:0.82rem;color:#1a7f8e;margin-bottom:0.9rem;text-align:justify;line-height:1.65;">MORENO-MURCIA, J. A. et al. <strong>Efecto de los cuentos en la competencia acuática real y percibida en infantes.</strong> Revista Internacional de Medicina y Ciencias de la Actividad Física y del Deporte, 16(61), 127-138, 2016.</p>
+            <p style="font-size:0.82rem;color:#1a7f8e;margin-bottom:0.9rem;text-align:justify;line-height:1.65;">SCHEUER, C. et al. <strong>Development and validation of a survey instrument for detecting basic motor competencies in elementary school children.</strong> Cogent Education, 4(1), 1-17, 2017.</p>
+            <p style="font-size:0.82rem;color:#1a7f8e;text-align:justify;line-height:1.65;">WIZER, Rossane Trindade et al. <strong>Instrumentos de avaliação de crianças no meio aquático: uma revisão sistemática.</strong> Motricidade, v. 17, n. 3, p. 306-325, 2021.</p>
+        </div>
+    </section>
+
+    <!-- CONHEÇA A PROFISSIONAL — estilo Diego -->
+    <section class="profissional-dxd reveal" style="padding-top:3rem;">
+        <div class="prof-card">
+            <img src="https://i.imgur.com/tcF4VG5.png" alt="Joyce Neres" style="width:100%;display:block;object-fit:cover;object-position:top center;max-height:520px;">
+            <div class="prof-card-texto">
+                <div class="prof-tag">CONHEÇA A PROFISSIONAL RESPONSÁVEL</div>
+                <div class="prof-nome">Joyce Neres</div>
+                <div class="prof-desc">
+                    <p style="text-align:justify;">Sou Joyce, uma professora de Educação Física <strong style="color:#1a7f8e;">APAIXONADA</strong> pelo movimento humano e pela necessidade básica de <strong style="color:#1a7f8e;">SOBREVIVÊNCIA</strong>, seja na natação ou em qualquer ação de cuidados com a saúde.</p>
+                    <p style="text-align:justify;">Formada em Licenciatura pela Universidade Estadual de Santa Cruz (UESC) e Bacharel em Educação Física pelo Centro Universitário Internacional (UNINTER).</p>
+                    <p style="text-align:justify;">Atuando desde 2021 na natação infantil e hidroginástica com idosos pela CLIFIMED/Ipiaú e em atendimentos particulares, com 5 anos de experiência. Formação continuada recente: Imersão em Natação para Bebês e Infantil (Double H, 2026).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p style="text-transform:uppercase;letter-spacing:1px;">Natação Particular · Profª Joyce Neres</p>
+        <p class="footer-line2">
+            <a class="footer-accent" href="tel:+5573991040064">(73) 99104-0064</a>
+            · <a class="footer-accent" href="https://instagram.com/prof.joyceneres" target="_blank" rel="noopener noreferrer">@prof.joyceneres</a>
+            · <span>CREF/BA-022609</span>
+            · <span class="footer-accent">guia bônus dos pais</span>
+        </p>
+    </footer>
+
+</div>
+
+<a id="btn-whatsapp-float" href="https://wa.me/5573991040064" target="_blank" title="Fale comigo no WhatsApp">💬</a>
+<button id="btnTop" onclick="scrollToTop()">↑</button>
+
+<script>
+    // Barra de progresso
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (scrollTop / docHeight) * 100;
+        document.getElementById('progress-bar').style.width = progress + '%';
+    });
+
+    // Accordion
+    document.querySelectorAll('.accordion-item').forEach(item => {
+        item.querySelector('.accordion-header').addEventListener('click', () => {
+            document.querySelectorAll('.accordion-item').forEach(i => { if(i!==item) i.classList.remove('active'); });
+            item.classList.toggle('active');
+        });
+    });
+
+    // Scroll Reveal — seções (.reveal)
+    function revealSections() {
+        document.querySelectorAll('.reveal').forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+                el.classList.add('active');
+            }
+        });
+    }
+    window.addEventListener('scroll', revealSections);
+    revealSections();
+
+    // Scroll Reveal — parágrafos (.p-reveal)
+    const pObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); pObserver.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.p-reveal').forEach(el => pObserver.observe(el));
+
+    // Back to Top
+    const btnTop = document.getElementById('btnTop');
+    window.addEventListener('scroll', () => { btnTop.classList.toggle('show', window.scrollY > 300); });
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+
+    // Faixas etarias (abas)
+    function selecionarFaixa(f) {
+        document.querySelectorAll('.faixa-btn').forEach(b => {
+            const on = b.dataset.faixa === f;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('.faixa-painel').forEach(p => { p.hidden = p.dataset.faixa !== f; });
+        const dica = document.getElementById('faixa-dica');
+        if (dica) dica.hidden = true;
+    }
+    document.querySelectorAll('.faixa-btn').forEach(b => {
+        b.addEventListener('click', () => selecionarFaixa(b.dataset.faixa));
+    });
+    (function () {
+        const f = new URLSearchParams(window.location.search).get('faixa');
+        if (['bebe', 'ate4', '4mais'].indexOf(f) !== -1) selecionarFaixa(f);
+    })();
+
+    // Referências
+    function toggleRefs() {
+        const c = document.getElementById('refs-content');
+        const i = document.getElementById('refs-icon');
+        const open = c.style.display === 'none';
+        c.style.display = open ? 'block' : 'none';
+        i.textContent = open ? '−' : '+';
+    }
+</script>
+</body>
+</html>
