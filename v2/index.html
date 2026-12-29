@@ -582,6 +582,14 @@
         .wave-top svg { display: block; width: 100%; }
 
         /* FAIXAS ETARIAS (novo): usa a mesma paleta e fontes da pagina */
+        .comparativo { display: grid; gap: 0.8rem; margin: 1.2rem 0 1.4rem; }
+        .comp-card { background: var(--white); border: 1px solid #cfe3e6; border-left: 4px solid #1a7f8e; border-radius: 12px; padding: 1rem 1.1rem; }
+        .comp-card h3 { font-family: var(--font-serif); font-size: 1.15rem; color: #0d5c6b; margin: 0 0 0.2rem; }
+        .comp-card .comp-faixa { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #1a7f8e; font-weight: 700; margin-bottom: 0.6rem; }
+        .comp-card p { font-size: 0.9rem; margin: 0 0 0.35rem; color: #0d5c6b; line-height: 1.6; text-align: left; }
+        .comp-regra { background: #0f2a30; color: #f0ede6; border-radius: 12px; padding: 1rem 1.1rem; font-size: 0.92rem; line-height: 1.6; margin-bottom: 1rem; }
+        .comp-regra strong { color: #7fd3dc; }
+        @media (min-width: 760px) { .comparativo { grid-template-columns: repeat(3, 1fr); } }
         .faixa-tabs { display: flex; gap: 0.5rem; margin: 1.2rem 0 1rem; }
         .faixa-btn {
             flex: 1;
@@ -721,36 +729,63 @@
     <!-- FICHA -->
     <section class="ficha reveal" id="ficha-faixas">
         <h2>Como é a ficha que você vai receber?</h2>
-        <p class="p-reveal">A ficha é dividida em <strong>blocos de habilidades</strong>, e os blocos mudam conforme a idade e a autonomia da criança na água. Toque na faixa do seu filho ou da sua filha para ver o que você vai receber:</p>
-        <div class="faixa-tabs" role="tablist">
-            <button type="button" class="faixa-btn" role="tab" aria-selected="false" data-faixa="bebe">Bebês<small>menos de 3 anos</small></button>
-            <button type="button" class="faixa-btn" role="tab" aria-selected="false" data-faixa="ate4">Infantil<small>3 a 4 anos</small></button>
-            <button type="button" class="faixa-btn" role="tab" aria-selected="false" data-faixa="4mais">Crianças<small>4 anos ou mais</small></button>
+        <p class="p-reveal">A ficha é dividida em <strong>blocos de habilidades</strong>, e existem <strong>três modelos de avaliação</strong>: Bebês, Infantil e Mirim. Cada um observa coisas diferentes, porque cada fase da criança pede um olhar diferente.</p>
+        <h3 style="font-family:var(--font-serif);color:#0d5c6b;margin:1.4rem 0 0;">Por que são três avaliações diferentes?</h3>
+        <div class="comparativo">
+            <div class="comp-card"><h3>Bebês</h3><p class="comp-faixa">até 3 anos</p>
+                <p><strong>Foco:</strong> segurança emocional, vínculo, posturas e exploração do corpo na água, sempre com apoio.</p>
+                <p><strong>Como leio:</strong> frequência (raramente, às vezes, quase sempre, sempre) e esforço.</p>
+                <p><strong>Classificação:</strong> desenvolvimento motor.</p>
+                <p><strong>Sem prova</strong> e sem meta de mergulho por idade.</p></div>
+            <div class="comp-card"><h3>Infantil</h3><p class="comp-faixa">a partir de 3 anos</p>
+                <p><strong>Foco:</strong> segurança aquática, autonomia, psicomotricidade e habilidades básicas, com tarefas lúdicas.</p>
+                <p><strong>Como leio:</strong> nível de segurança, frequência e esforço.</p>
+                <p><strong>Classificação:</strong> desenvolvimento motor e estágio de aprendizagem.</p>
+                <p><strong>Prova:</strong> quando incluída no período.</p></div>
+            <div class="comp-card"><h3>Mirim</h3><p class="comp-faixa">com mais autonomia na água</p>
+                <p><strong>Foco:</strong> habilidades aquáticas, base para os nados, os 4 nados e o condicionamento.</p>
+                <p><strong>Como leio:</strong> qualidade técnica (siglas de técnica) e esforço no condicionamento.</p>
+                <p><strong>Classificação:</strong> desenvolvimento motor e estágio de aprendizagem.</p>
+                <p><strong>Prova:</strong> quando incluída no período.</p></div>
         </div>
-        <p class="faixa-dica" id="faixa-dica">Escolha a faixa acima para ver os blocos da ficha.</p>
+        <div class="comp-regra">O que define o modelo é <strong>a autonomia da criança na água, e não só a idade</strong>. Uma criança de 4 anos que ainda está se adaptando recebe a ficha Infantil, e isso não é atraso: é o modelo certo para o momento dela.</div>
+        <p class="p-reveal">Toque no modelo do seu filho ou da sua filha para ver os blocos e como ler cada um:</p>
+        <div class="faixa-tabs" role="tablist">
+            <button type="button" class="faixa-btn" role="tab" aria-selected="false" data-faixa="bebe">Bebês<small>até 3 anos</small></button>
+            <button type="button" class="faixa-btn" role="tab" aria-selected="false" data-faixa="ate4">Infantil<small>a partir de 3 anos</small></button>
+            <button type="button" class="faixa-btn" role="tab" aria-selected="false" data-faixa="4mais">Mirim<small>mais autonomia</small></button>
+        </div>
+        <p class="faixa-dica" id="faixa-dica">Escolha o modelo acima para ver os blocos da ficha.</p>
 
         <div class="faixa-painel" data-faixa="bebe" role="tabpanel" hidden>
             <p class="accordion-titulo" style="margin:0 0 0.5rem;">Como observo</p>
-            <p>Observo o conforto, o vínculo e as respostas do bebê ao ambiente, respeitando o tempo de cada um.</p>
+            <p>Observo o conforto, o vínculo e as respostas do bebê ao ambiente, respeitando o tempo de cada um. Cada bebê é comparado apenas com ele mesmo. Na natação para bebês, a confiança se constrói no triângulo <strong>bebê, família e professora</strong>: o bebê explora e volta à base quando precisa.</p>
             <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Blocos que você recebe</p>
             <ul>
-                <li><span class="seta">→</span><span><strong>Adaptação e vínculo:</strong> conforto na água e interação.</span></li>
-                <li><span class="seta">→</span><span><strong>Controle respiratório e submersão.</strong></span></li>
-                <li><span class="seta">→</span><span><strong>Posturas e flutuação:</strong> ventral e dorsal.</span></li>
-                <li><span class="seta">→</span><span><strong>Movimentos de braços e pernas:</strong> simultâneos e alternados.</span></li>
-                <li><span class="seta">→</span><span><strong>Segurança aquática:</strong> entrada e saída com apoio.</span></li>
+                <li><span class="seta">→</span><span><strong>Segurança emocional e prontidão:</strong> entra na água tranquilo, aceita o contato, mantém o corpo relaxado e mostra curiosidade.</span></li>
+                <li><span class="seta">→</span><span><strong>Elementos da psicomotricidade</strong> e <strong>habilidades estabilizadoras:</strong> equilíbrio, giros e ajustes do corpo.</span></li>
+                <li><span class="seta">→</span><span><strong>Habilidades locomotoras:</strong> deslocamento com apoio em direção a um objeto, flutuações sem rigidez e bolhas.</span></li>
+                <li><span class="seta">→</span><span><strong>Habilidades manipulativas:</strong> alcançar, segurar, soltar, chutar e empurrar.</span></li>
+                <li><span class="seta">→</span><span><strong>Posturas na água:</strong> de bruços e de costas com sustentação, sentado no tapete e ajustes ao mudar o apoio.</span></li>
+                <li><span class="seta">→</span><span><strong>Segurança e competência aquática:</strong> entrada ativa, virar e segurar na borda e água no rosto com conforto.</span></li>
+                <li><span class="seta">→</span><span><strong>Vínculo, autonomia e competência:</strong> tenta de novo sozinho, repete o que já conquistou, cumpre comandos simples e reconhece o início e o fim da aula.</span></li>
+                <li><span class="seta">→</span><span><strong>Desenvolvimento motor fora da água:</strong> aparece somente quando aplico uma escala de observação, como apoio ao acompanhamento.</span></li>
             </ul>
             <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Como leio os resultados</p>
-            <p>Cada item aparece como <strong>Presente</strong> ou <strong>Ainda não presente</strong>. É um retrato do momento do bebê, e as conquistas são registradas conforme aparecem.</p>
+            <p>Nos blocos de segurança e de vínculo, leio a <strong>frequência</strong> com que o comportamento aparece nas aulas do período:</p>
+            <div class="legenda"><div><strong>Raramente</strong> Em poucas aulas</div><div><strong>Às vezes</strong> Em parte das aulas</div><div><strong>Quase sempre</strong> Na maioria das aulas</div><div><strong>Sempre</strong> Em todas as aulas observadas</div><div><strong>NT</strong> Não testado neste período</div></div>
+            <p>Nos blocos motores, uso as siglas de esforço:</p>
+            <div class="legenda"><div><strong style="color:#2e7d32;">RSNE</strong> Sem esforço</div><div><strong style="color:#1a7f8e;">RPE</strong> Pouco esforço</div><div><strong style="color:#e65c00;">RME</strong> Muito esforço</div><div><strong style="color:#c62828;">REE</strong> Esforço extremo</div><div><strong style="color:#6b7b80;">NR</strong> Não realiza (por enquanto)</div></div>
+            <p>Água no rosto e mergulho seguem a prontidão do bebê, e não a idade: só avanço com conforto e boa recuperação.</p>
             <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Classificações</p>
-            <p>Apenas o desenvolvimento motor, apresentado como marcos e conquistas.</p>
+            <p>Desenvolvimento motor, apresentado como fase e conquistas. Não há prova nos bebês.</p>
         </div>
 
         <div class="faixa-painel" data-faixa="ate4" role="tabpanel" hidden>
             <p class="accordion-titulo" style="margin:0 0 0.5rem;">Como observo</p>
             <p>Observo tarefas lúdicas e o quanto a criança já realiza com autonomia, com ou sem apoio.</p>
             <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Blocos que você recebe</p>
-            <ul><li><span class="seta">→</span><span><strong>Elementos essenciais da psicomotricidade.</strong></span></li><li><span class="seta">→</span><span><strong>Habilidades motoras estabilizadoras.</strong></span></li><li><span class="seta">→</span><span><strong>Habilidades motoras locomotoras</strong> na natação.</span></li><li><span class="seta">→</span><span><strong>Habilidades manipulativas</strong> (propulsores e estabilizadores).</span></li><li><span class="seta">→</span><span><strong>Habilidades de condicionamento.</strong></span></li><li><span class="seta">→</span><span><strong>Prova prática:</strong> o resultado da prova do nível, ou o aviso de que ela não foi incluída naquela avaliação.</span></li></ul>
+            <ul><li><span class="seta">→</span><span><strong>Segurança e competência aquática:</strong> entrar e sair com segurança, virar e agarrar na borda, flutuar, recuperar-se depois de engolir água e esperar o aviso do adulto.</span></li><li><span class="seta">→</span><span><strong>Vínculo, autonomia e competência:</strong> inicia a tarefa sozinho, tenta antes de pedir ajuda, persiste depois de errar e demonstra prazer na atividade.</span></li><li><span class="seta">→</span><span><strong>Elementos essenciais da psicomotricidade</strong>, incluindo o ritmo.</span></li><li><span class="seta">→</span><span><strong>Habilidades motoras estabilizadoras.</strong></span></li><li><span class="seta">→</span><span><strong>Habilidades motoras locomotoras</strong> na natação.</span></li><li><span class="seta">→</span><span><strong>Habilidades manipulativas</strong> (propulsores e estabilizadores).</span></li><li><span class="seta">→</span><span><strong>Prova prática:</strong> o resultado da prova, ou o aviso de que ela não foi incluída naquela avaliação.</span></li></ul>
             <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Como leio os resultados</p>
                     <p style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:#0d5c6b;font-weight:700;margin:1rem 0 0.5rem;">Exemplo real da ficha</p>
         <div style="border:1px solid #1a7f8e;border-radius:8px;padding:1rem;background:#fff;font-family:monospace;font-size:11px;line-height:2;">
@@ -765,10 +800,11 @@
         <p style="margin-top:0.8rem;">A sigla é um retrato do momento: mostra como a criança executou a tarefa naquele dia, e não um rótulo sobre ela.</p>
             <p style="margin-top:1rem;">O significado das siglas:</p>
             <div class="legenda"><div><strong style="color:#2e7d32;">RSNE</strong> Sem esforço</div><div><strong style="color:#1a7f8e;">RPE</strong> Pouco esforço</div><div><strong style="color:#e65c00;">RME</strong> Muito esforço</div><div><strong style="color:#c62828;">REE</strong> Esforço extremo</div><div><strong style="color:#6b7b80;">NR</strong> Não realiza (por enquanto)</div></div>
-            <p>Quando houver na ficha, aparecem também as siglas de apoio:</p>
-            <div class="legenda"><div><strong>CAP</strong> Apoio da professora</div><div><strong>SAP</strong> Sem apoio</div><div><strong>CAR</strong> Apoio do responsável</div><div><strong>CAM</strong> Apoio de material</div></div>
+            <p>No bloco de segurança, leio o <strong>nível</strong> da criança:</p>
+            <div class="legenda"><div><strong>IA1</strong> Depende totalmente da professora</div><div><strong>IA2</strong> Sem apoio da professora, com material</div><div><strong>IA3</strong> Sem apoio, autônomo, ainda descoordenado</div><div><strong>IN</strong> Intermediário</div><div><strong>AV</strong> Avançado</div><div><strong>EXP</strong> Em exploração: conhecendo a tarefa, ainda não esperada para a fase</div></div>
+            <p>No bloco de vínculo, leio a <strong>frequência</strong>: raramente, às vezes, quase sempre ou sempre.</p>
             <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Classificações</p>
-            <p>Desenvolvimento motor e estágio de aprendizagem (cognitivo e associativo).</p>
+            <p>Desenvolvimento motor e estágio de aprendizagem (cognitivo, associativo ou autônomo).</p>
         </div>
 
         <div class="faixa-painel" data-faixa="4mais" role="tabpanel" hidden>
@@ -790,14 +826,14 @@
         </div>
         <p style="margin-top:0.8rem;">A sigla é um retrato do momento: mostra como a criança executou a tarefa naquele dia, e não um rótulo sobre ela.</p>
             <p style="margin-top:1rem;">Nos blocos de habilidades, o significado das siglas:</p>
-            <div class="legenda"><div><strong style="color:#1a7f8e;">CTS</strong> Com técnica simples</div><div><strong style="color:#1a7f8e;">CTA</strong> Com técnica assertiva</div><div><strong style="color:#2e7d32;">ATS</strong> Autônomo 100%</div><div><strong style="color:#2e7d32;">ATM</strong> Autônomo com material</div><div><strong style="color:#e65c00;">RL</strong> Realiza com limitação</div><div><strong style="color:#c62828;">RDF+</strong> Realiza com muita dificuldade</div><div><strong style="color:#6b7b80;">N</strong> Não faz</div><div><strong style="color:#6b7b80;">NT</strong> Não testado</div><div><strong>MMII / MMSS</strong> Membros inferiores / superiores</div></div>
-            <p>O bloco de condicionamento usa siglas de esforço e de apoio:</p>
+            <div class="legenda"><div><strong style="color:#1a7f8e;">CTS</strong> Com técnica simples</div><div><strong style="color:#1a7f8e;">CTA</strong> Com técnica assertiva</div><div><strong style="color:#2e7d32;">ATS</strong> Autônomo 100%</div><div><strong style="color:#2e7d32;">ATM</strong> Autônomo com material</div><div><strong style="color:#e65c00;">RL</strong> Realiza com limitação</div><div><strong style="color:#c62828;">RDF+</strong> Realiza com muita dificuldade</div><div><strong style="color:#1a7f8e;">Ok</strong> Tem coerência</div><div><strong>CAP</strong> Com apoio da professora</div><div><strong style="color:#6b7b80;">N</strong> Não faz</div><div><strong style="color:#6b7b80;">NT</strong> Não testado</div><div><strong>MMII / MMSS</strong> Membros inferiores / superiores</div></div>
+            <p>O bloco de condicionamento usa as siglas de esforço:</p>
             <div class="legenda"><div><strong style="color:#2e7d32;">RSNE</strong> Sem esforço</div><div><strong style="color:#1a7f8e;">RPE</strong> Pouco esforço</div><div><strong style="color:#e65c00;">RME</strong> Muito esforço</div><div><strong style="color:#c62828;">REE</strong> Esforço extremo</div><div><strong style="color:#6b7b80;">NR</strong> Não realiza (por enquanto)</div></div>
-            <div class="legenda"><div><strong>CAP</strong> Apoio da professora</div><div><strong>SAP</strong> Sem apoio</div><div><strong>CAR</strong> Apoio do responsável</div><div><strong>CAM</strong> Apoio de material</div></div>
+            <p>Na capacidade de recuperação, também podem aparecer <strong>SAP</strong> (sem apoio da professora) e <strong>CAP</strong> (com apoio da professora).</p>
             <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Classificações</p>
             <p>Desenvolvimento motor e estágio de aprendizagem (cognitivo, associativo ou autônomo). A ficha traz ainda a meta reavaliativa e as observações individuais.</p>
         </div>
-        <p style="margin-top:1.2rem;">A faixa é um ponto de partida: o que define a ficha é a autonomia da criança na água. Em caso de dúvida sobre qual é a do seu filho, é só me chamar.</p>
+        <p style="margin-top:1.2rem;">Em caso de dúvida sobre qual é o modelo do seu filho ou da sua filha, é só me chamar.</p>
         <p><strong style="color:#c62828;">Importante:</strong> perder o medo da água não significa estar seguro. Fora das aulas, a supervisão de um adulto precisa ser constante.</p>
     </section>
 
@@ -811,6 +847,7 @@
             <h3>Desenvolvimento Motor <br><small style="font-size:0.8rem;font-weight:normal;">(Gallahue, Ozmun &amp; Goodway, 2013)</small></h3>
             <p class="p-reveal" style="margin-bottom:1.5rem;">Avalio em qual fase do desenvolvimento motor a criança se encontra, algo que ocorre naturalmente ao longo da vida. São 4 fases: reflexa, rudimentar, fundamental e especializada.</p>
             <p class="p-reveal"><strong style="color:#1a7f8e;">IMPORTANTE:</strong> a classificação é um guia de análise, não um limite. Ela existe para ajudar a entender, com mais precisão, em qual fase do desenvolvimento a criança está.</p>
+            <p class="p-reveal">Classifico pelo que a criança demonstra <strong>na água</strong>, e não só pela idade. Uma criança de 4 anos pode estar na fase rudimentar no meio aquático, e isso não é atraso: é o ponto de partida dela nesse ambiente.</p>
         </div>
         <div class="class-card reveal">
             <h3>Aprendizagem Motora <br><small style="font-size:0.8rem;font-weight:normal;">(Morgana, 2020)</small></h3>
@@ -824,7 +861,7 @@
             <div style="border-left:3px solid #1a7f8e;padding-left:1.2rem;margin-top:0.8rem;">
                 <p class="p-reveal" style="margin:0;font-size:0.95rem;line-height:1.8;font-style:italic;color:#0d5c6b;"><strong style="color:#1a7f8e;">Autônomo</strong>: executa com fluidez e sem pensar.</p>
             </div>
-            <p class="p-reveal" style="margin-top:1rem;font-size:0.9rem;">Nos bebês, uso apenas a classificação de desenvolvimento motor.</p>
+            <p class="p-reveal" style="margin-top:1rem;font-size:0.9rem;">Nos bebês, a classificação principal é a do desenvolvimento motor. O estágio de aprendizagem só aparece quando já faz sentido para o momento do bebê.</p>
         </div>
     </section>
 
@@ -836,6 +873,7 @@
         <p class="p-reveal"><strong style="color:#1a7f8e;">Dificuldades observadas:</strong> Aspectos motores que ainda estão em desenvolvimento e pedem mais atenção e prática.</p>
         <p class="p-reveal"><strong style="color:#1a7f8e;">Considerações gerais:</strong> Análise global da evolução, do comportamento e das atividades do período.</p>
         <p class="p-reveal"><strong style="color:#1a7f8e;">Meta reavaliativa:</strong> Objetivo de desenvolvimento prático traçado para a próxima avaliação, o próximo passo da criança.</p>
+        <p class="p-reveal">Quando houver, a ficha também traz a <strong style="color:#1a7f8e;">frequência</strong> do período, a <strong style="color:#1a7f8e;">progressão no ano</strong> (como a criança estava no início e como está agora, em palavras) e a <strong style="color:#1a7f8e;">decisão para o próximo ciclo</strong>: o que vou priorizar, o que vou manter sem pressa e o que vou avançar com cuidado.</p>
         <p class="p-reveal">Ao final, você terá um retrato do momento da criança e um caminho claro para a próxima etapa.</p>
     </section>
 
