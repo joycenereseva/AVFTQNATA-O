@@ -582,12 +582,13 @@
         .wave-top svg { display: block; width: 100%; }
 
         /* FAIXAS ETARIAS (novo): usa a mesma paleta e fontes da pagina */
-        .comparativo { display: grid; gap: 0.8rem; margin: 1.2rem 0 1.4rem; }
-        .comp-card { background: var(--white); border: 1px solid #cfe3e6; border-left: 4px solid #1a7f8e; border-radius: 12px; padding: 1rem 1.1rem; }
-        .comp-card h3 { font-family: var(--font-serif); font-size: 1.15rem; color: #0d5c6b; margin: 0 0 0.2rem; }
-        .comp-card .comp-faixa { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #1a7f8e; font-weight: 700; margin-bottom: 0.6rem; }
-        .comp-card p { font-size: 0.9rem; margin: 0 0 0.35rem; color: #0d5c6b; line-height: 1.6; text-align: left; }
-        .comp-regra { background: #0f2a30; color: #f0ede6; border-radius: 12px; padding: 1rem 1.1rem; font-size: 0.92rem; line-height: 1.6; margin-bottom: 1rem; }
+        .comp-titulo { font-family: var(--font-serif); color: #0d5c6b; font-size: 1.05rem; margin: 1rem 0 0.5rem; }
+        .comparativo { display: grid; gap: 0.45rem; margin: 0 0 0.6rem; }
+        .comp-card { background: var(--white); border-left: 3px solid #1a7f8e; border-radius: 8px; padding: 0.5rem 0.75rem; }
+        .comp-card h3 { font-family: var(--font-serif); font-size: 0.92rem; color: #0d5c6b; margin: 0 0 0.1rem; }
+        .comp-card h3 span { font-family: inherit; font-size: 0.7rem; font-weight: 600; color: #1a7f8e; text-transform: uppercase; letter-spacing: 0.5px; margin-left: 0.3rem; }
+        .comp-card p { font-size: 0.8rem; margin: 0; color: #0d5c6b; line-height: 1.45; text-align: left; }
+        .comp-regra { background: #0f2a30; color: #f0ede6; border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.8rem; line-height: 1.45; margin: 0 0 0.9rem; text-align: left; }
         .comp-regra strong { color: #7fd3dc; }
         @media (min-width: 760px) { .comparativo { grid-template-columns: repeat(3, 1fr); } }
         .faixa-tabs { display: flex; gap: 0.5rem; margin: 1.2rem 0 1rem; }
@@ -614,9 +615,10 @@
         .faixa-btn.active { background: var(--teal-dark); border-color: var(--teal-dark); color: var(--white); }
         .faixa-dica { font-size: 0.85rem; font-style: italic; text-align: center; margin-bottom: 1rem; }
         .faixa-painel { background: var(--teal-light); border-radius: 12px; padding: 1.3rem 1.2rem; }
-        .faixa-painel p { font-size: 0.92rem; }
+        .faixa-painel p { font-size: 0.85rem; }
+        #ficha-faixas > p { font-size: 0.9rem; }
         .faixa-painel ul { list-style: none; padding: 0; margin: 0 0 0.5rem; }
-        .faixa-painel li { display: flex; gap: 0.6rem; margin-bottom: 0.7rem; font-size: 0.92rem; color: #0d5c6b; line-height: 1.6; }
+        .faixa-painel li { display: flex; gap: 0.6rem; margin-bottom: 0.55rem; font-size: 0.85rem; color: #0d5c6b; line-height: 1.6; }
         .faixa-painel li .seta { color: #1a7f8e; flex-shrink: 0; }
         .faixa-painel .legenda { font-size: 0.85rem; line-height: 1.9; color: #0d5c6b; margin-bottom: 0.5rem; }
     </style>
@@ -729,26 +731,14 @@
     <!-- FICHA -->
     <section class="ficha reveal" id="ficha-faixas">
         <h2>Como é a ficha que você vai receber?</h2>
-        <p class="p-reveal">A ficha é dividida em <strong>blocos de habilidades</strong>, e existem <strong>três modelos de avaliação</strong>: Bebês, Infantil e Mirim. Cada um observa coisas diferentes, porque cada fase da criança pede um olhar diferente.</p>
-        <h3 style="font-family:var(--font-serif);color:#0d5c6b;margin:1.4rem 0 0;">Por que são três avaliações diferentes?</h3>
+        <p class="p-reveal">A ficha é dividida em <strong>blocos de habilidades</strong>, e existem <strong>três modelos</strong>: Bebês, Infantil e Mirim.</p>
+        <h3 class="comp-titulo">Por que três avaliações?</h3>
         <div class="comparativo">
-            <div class="comp-card"><h3>Bebês</h3><p class="comp-faixa">até 3 anos</p>
-                <p><strong>Foco:</strong> segurança emocional, vínculo, posturas e exploração do corpo na água, sempre com apoio.</p>
-                <p><strong>Como leio:</strong> frequência (raramente, às vezes, quase sempre, sempre) e esforço.</p>
-                <p><strong>Classificação:</strong> desenvolvimento motor.</p>
-                <p><strong>Sem prova</strong> e sem meta de mergulho por idade.</p></div>
-            <div class="comp-card"><h3>Infantil</h3><p class="comp-faixa">a partir de 3 anos</p>
-                <p><strong>Foco:</strong> segurança aquática, autonomia, psicomotricidade e habilidades básicas, com tarefas lúdicas.</p>
-                <p><strong>Como leio:</strong> nível de segurança, frequência e esforço.</p>
-                <p><strong>Classificação:</strong> desenvolvimento motor e estágio de aprendizagem.</p>
-                <p><strong>Prova:</strong> quando incluída no período.</p></div>
-            <div class="comp-card"><h3>Mirim</h3><p class="comp-faixa">com mais autonomia na água</p>
-                <p><strong>Foco:</strong> habilidades aquáticas, base para os nados, os 4 nados e o condicionamento.</p>
-                <p><strong>Como leio:</strong> qualidade técnica (siglas de técnica) e esforço no condicionamento.</p>
-                <p><strong>Classificação:</strong> desenvolvimento motor e estágio de aprendizagem.</p>
-                <p><strong>Prova:</strong> quando incluída no período.</p></div>
+            <div class="comp-card"><h3>Bebês <span>até 3 anos</span></h3><p>Vínculo, conforto e exploração do corpo na água, com apoio.</p></div>
+            <div class="comp-card"><h3>Infantil <span>a partir de 3 anos</span></h3><p>Segurança, autonomia e habilidades básicas, com brincadeiras.</p></div>
+            <div class="comp-card"><h3>Mirim <span>mais autonomia</span></h3><p>Base para os nados, os 4 nados e o condicionamento.</p></div>
         </div>
-        <div class="comp-regra">O que define o modelo é <strong>a autonomia da criança na água, e não só a idade</strong>. Uma criança de 4 anos que ainda está se adaptando recebe a ficha Infantil, e isso não é atraso: é o modelo certo para o momento dela.</div>
+        <p class="comp-regra">O modelo é definido pela <strong>autonomia na água</strong>, não só pela idade.</p>
         <p class="p-reveal">Toque no modelo do seu filho ou da sua filha para ver os blocos e como ler cada um:</p>
         <div class="faixa-tabs" role="tablist">
             <button type="button" class="faixa-btn" role="tab" aria-selected="false" data-faixa="bebe">Bebês<small>até 3 anos</small></button>
@@ -769,7 +759,7 @@
                 <li><span class="seta">→</span><span><strong>Posturas na água:</strong> de bruços e de costas com sustentação, sentado no tapete e ajustes ao mudar o apoio.</span></li>
                 <li><span class="seta">→</span><span><strong>Segurança e competência aquática:</strong> entrada ativa, virar e segurar na borda e água no rosto com conforto.</span></li>
                 <li><span class="seta">→</span><span><strong>Vínculo, autonomia e competência:</strong> tenta de novo sozinho, repete o que já conquistou, cumpre comandos simples e reconhece o início e o fim da aula.</span></li>
-                <li><span class="seta">→</span><span><strong>Desenvolvimento motor fora da água:</strong> aparece somente quando aplico uma escala de observação, como apoio ao acompanhamento.</span></li>
+                <li><span class="seta">→</span><span><strong>Prova prática:</strong> o resultado da prova, ou o aviso de que ela não foi incluída naquela avaliação.</span></li>
             </ul>
             <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Como leio os resultados</p>
             <p>Nos blocos de segurança e de vínculo, leio a <strong>frequência</strong> com que o comportamento aparece nas aulas do período:</p>
@@ -778,7 +768,7 @@
             <div class="legenda"><div><strong style="color:#2e7d32;">RSNE</strong> Sem esforço</div><div><strong style="color:#1a7f8e;">RPE</strong> Pouco esforço</div><div><strong style="color:#e65c00;">RME</strong> Muito esforço</div><div><strong style="color:#c62828;">REE</strong> Esforço extremo</div><div><strong style="color:#6b7b80;">NR</strong> Não realiza (por enquanto)</div></div>
             <p>Água no rosto e mergulho seguem a prontidão do bebê, e não a idade: só avanço com conforto e boa recuperação.</p>
             <p class="accordion-titulo" style="margin:1.2rem 0 0.5rem;">Classificações</p>
-            <p>Desenvolvimento motor, apresentado como fase e conquistas. Não há prova nos bebês.</p>
+            <p>Desenvolvimento motor, apresentado como fase e conquistas.</p>
         </div>
 
         <div class="faixa-painel" data-faixa="ate4" role="tabpanel" hidden>
